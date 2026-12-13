@@ -49,7 +49,7 @@ Hunter: Guild Hunter | Zenny: 0
 
 1. **Lihat Arena dan Monster**: menampilkan hierarki arena, monster (HP, ATK), dan part (HP, penanda `[BROKEN]`).
 2. **Lihat Quest Board**: menampilkan quest beserta star rank, monster target, arena, reward zenny, dan penanda `[ACTIVE]`.
-3. **Mulai Hunt**: pilih quest (jika belum ada quest aktif), lalu bertarung secara turn-based.
+3. **Mulai Hunt**: tampilkan daftar quest dan pilih ID quest (`0` untuk batal), lalu bertarung secara turn-based.
 4. **Lihat Inventori Material**: menampilkan material yang terkumpul beserta jumlahnya.
 0. **Keluar**: mengakhiri program dan membebaskan seluruh memori.
 
@@ -81,8 +81,8 @@ Data dimasukkan otomatis saat program dimulai (`seedAreas` dan `seedQuests`).
 - Setiap giliran, pemain memilih:
   - **Serang monster**: HP monster berkurang 30.
   - **Serang part**: part menerima 25 damage dan HP monster berkurang 18. Part yang HP-nya habis menjadi `[BROKEN]` dan material part langsung masuk inventori. Part yang sudah patah tidak dapat diserang lagi.
-  - **Mundur**: keluar dari hunt, quest tetap aktif dan dapat dilanjutkan dari menu Mulai Hunt.
-- Setelah pemain bertindak dan monster masih hidup, monster membalas sebesar nilai ATK-nya. HP hunter awal adalah 250.
+  - **Mundur**: membatalkan quest aktif tanpa reward, lalu daftar quest ditampilkan lagi untuk memilih quest lain (`0` untuk kembali ke menu utama). HP monster tidak dipulihkan sampai quest untuk monster itu diterima lagi.
+- Setelah pemain menyerang (atau memilih aksi yang tidak valid) dan monster masih hidup, monster membalas sebesar nilai ATK-nya. Saat mundur, monster tidak membalas. HP hunter awal adalah 250.
 - **Menang** (HP monster habis): zenny bertambah sebesar reward quest ditambah reward carve (`20 + 35 × jumlah part broken`), dan 1 material carve monster masuk inventori.
 - **Kalah** (HP hunter habis): quest gagal tanpa reward.
 
@@ -97,14 +97,15 @@ g++ -std=c++11 -Wall -Wextra -pedantic main.cpp AreaMLL.cpp AreaMechanics.cpp Mo
 ./MonsterHunter          # Windows: MonsterHunter.exe
 ```
 
-**Code::Blocks**: buat proyek Console Application C++ baru, tambahkan `main.cpp` beserta seluruh berkas `.cpp` dan `.h` di folder ini ke proyek, lalu pilih *Build and Run*. Catatan: berkas `MonsterHunter.cbp` yang ada di folder ini baru mendaftarkan sebagian berkas, jadi pastikan seluruh `.cpp` terdaftar sebelum build.
+**Code::Blocks**: buka `MonsterHunter.cbp` (sudah memuat seluruh berkas `.cpp` dan `.h`), lalu pilih *Build and Run*.
 
 ## Catatan
 
 - Nilai HP, damage, dan hadiah carve adalah angka simulasi sederhana, bukan rumus asli *Monster Hunter: World*.
 - Material part dan carve diberikan pasti (tidak ada peluang drop seperti di game aslinya).
 - Data hanya disimpan selama program berjalan (tidak ada penyimpanan ke berkas).
-- Menu insert/delete data belum tersedia; fungsi `insertArea`, `insertMonsterToArea`, `insertPart`, `insertQuest`, `deleteQuest`, dan `deleteMonsterFromArea` sudah ada di kode, tetapi baru dipakai oleh data awal.
+- Input bukan angka pada menu utama dan saat hunt ditangani dengan `cin.clear()` dan `cin.ignore()`. Menu utama menampilkan "Masukkan angka.", sedangkan aksi hunt yang tidak valid tetap menghabiskan satu giliran.
+- Menu tambah/hapus data belum tersedia. Fungsi `insertArea`, `insertMonsterToArea`, `insertPart`, dan `insertQuest` hanya dipakai untuk mengisi data awal, sedangkan `deleteMonsterFromArea` dan `deleteQuest` belum dipanggil di mana pun.
 
 ## Referensi
 
